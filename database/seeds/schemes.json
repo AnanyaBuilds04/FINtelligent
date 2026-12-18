@@ -1,0 +1,362 @@
+[
+  {
+    "scheme_code": "PM-KISAN",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "category": "Agriculture",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Agriculture and Farmers Welfare",
+    "description": "Central Sector income support scheme for landholding farmer families across India to supplement financial needs for agricultural inputs and domestic requirements.",
+    "benefits_summary": "₹6,000 per year disbursed in three equal four-monthly instalments of ₹2,000 directly via Direct Benefit Transfer (DBT).",
+    "eligibility_summary": "All landholding farmer families whose names appear in land records, excluding institutional landholders, serving/retired government officers, income tax payers, higher pensioners (₹10,000+/month), and registered practicing professionals.",
+    "application_procedure": "Apply online via the 'Farmers Corner -> New Farmer Registration' section on pmkisan.gov.in using Aadhaar and land record details, or visit a nearby Common Service Centre (CSC).",
+    "official_url": "https://pmkisan.gov.in",
+    "source_url": "https://pmkisan.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "owns_agricultural_land",
+        "operator": "bool_true",
+        "expected_value": "true",
+        "criterion_label": "Must be a landholding farmer family (owns cultivable agricultural land)",
+        "is_required": true
+      },
+      {
+        "field_name": "is_income_tax_payer",
+        "operator": "bool_false",
+        "expected_value": "false",
+        "criterion_label": "Must not have paid income tax in the last assessment year",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Aadhaar Card (with e-KYC completed)", "is_mandatory": true, "notes": null},
+      {"document_name": "Landholding / Khatauni records", "is_mandatory": true, "notes": null},
+      {"document_name": "Aadhaar-seeded Bank Account Passbook", "is_mandatory": true, "notes": null}
+    ]
+  },
+  {
+    "scheme_code": "AB-PMJAY-SENIOR",
+    "name": "Ayushman Bharat PM-JAY (Senior Citizen 70+ Coverage)",
+    "category": "Health",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Health and Family Welfare / National Health Authority",
+    "description": "Cashless secondary and tertiary hospitalisation health assurance cover extended to all senior citizens aged 70 years and above regardless of socio-economic status.",
+    "benefits_summary": "Health coverage of up to ₹5,00,000 per family per year for secondary and tertiary care hospitalisation at empanelled public and private hospitals.",
+    "eligibility_summary": "All Indian citizens aged 70 years and above are eligible irrespective of income.",
+    "application_procedure": "Check eligibility and complete Aadhaar e-KYC on beneficiary.nha.gov.in or pmjay.gov.in to generate the Ayushman Card.",
+    "official_url": "https://pmjay.gov.in",
+    "source_url": "https://beneficiary.nha.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "age",
+        "operator": "gte",
+        "expected_value": "70",
+        "criterion_label": "Age must be 70 years or above for universal senior citizen cover",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Aadhaar Card (for age verification and e-KYC)", "is_mandatory": true, "notes": null}
+    ]
+  },
+  {
+    "scheme_code": "AB-PMJAY-SECC",
+    "name": "Ayushman Bharat PM-JAY (Vulnerable Households)",
+    "category": "Health",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Health and Family Welfare / National Health Authority",
+    "description": "Flagship health assurance scheme providing cashless hospitalisation cover for economically vulnerable rural and urban families identified under SECC/eligible categories.",
+    "benefits_summary": "Up to ₹5,00,000 per family per year for secondary and tertiary hospitalisation.",
+    "eligibility_summary": "Families included in the SECC database (rural deprivation categories, SC/ST/landless manual labourers, or 11 notified urban worker categories). Final verification depends on the NHA beneficiary database.",
+    "application_procedure": "Verify name/Household ID under 'Am I Eligible' at beneficiary.nha.gov.in or pmjay.gov.in using mobile OTP and Aadhaar e-KYC.",
+    "official_url": "https://pmjay.gov.in",
+    "source_url": "https://beneficiary.nha.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "is_bpl_or_secc",
+        "operator": "bool_true",
+        "expected_value": "true",
+        "criterion_label": "Household must belong to BPL / SECC deprivation or eligible vulnerable category",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Aadhaar Card", "is_mandatory": true, "notes": null},
+      {"document_name": "Ration Card / SECC Family ID", "is_mandatory": true, "notes": null}
+    ]
+  },
+  {
+    "scheme_code": "APY",
+    "name": "Atal Pension Yojana (APY)",
+    "category": "Social Security",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Finance / PFRDA",
+    "description": "Government-backed contributory pension scheme focused on workers in the unorganised sector to provide a guaranteed monthly pension starting at age 60.",
+    "benefits_summary": "Guaranteed minimum monthly pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000, or ₹5,000 from age 60, with spouse continuation and return of corpus to nominee.",
+    "eligibility_summary": "Indian citizens aged 18 to 40 years with a savings bank or post office account who are not income tax payers.",
+    "application_procedure": "Enroll through your savings bank branch, netbanking, or post office using the APY registration form and Aadhaar/mobile linkage.",
+    "official_url": "https://www.jansuraksha.gov.in",
+    "source_url": "https://www.jansuraksha.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "age",
+        "operator": "gte",
+        "expected_value": "18",
+        "criterion_label": "Applicant age must be at least 18 years",
+        "is_required": true
+      },
+      {
+        "field_name": "age",
+        "operator": "lte",
+        "expected_value": "40",
+        "criterion_label": "Applicant age must be 40 years or below at entry",
+        "is_required": true
+      },
+      {
+        "field_name": "is_income_tax_payer",
+        "operator": "bool_false",
+        "expected_value": "false",
+        "criterion_label": "Must not be an income tax payer",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Savings Bank / Post Office Account Details", "is_mandatory": true, "notes": null},
+      {"document_name": "Aadhaar Card", "is_mandatory": false, "notes": "Recommended for KYC and mobile linkage"}
+    ]
+  },
+  {
+    "scheme_code": "SSY",
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "category": "Women and Child",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Finance / National Savings Institute",
+    "description": "Small savings scheme dedicated to securing the education and future financial needs of a girl child.",
+    "benefits_summary": "8.2% per annum interest (notified quarterly, compounded annually) with tax benefits under Section 80C; minimum deposit ₹250 and maximum ₹1,50,000 per financial year.",
+    "eligibility_summary": "Account can be opened by a parent/legal guardian in the name of a resident Indian girl child until she attains the age of 10 years (maximum 2 girl children per family, exceptions for twins/triplets).",
+    "application_procedure": "Open an account at any authorised bank or India Post office by submitting the SSY account opening form with the girl child's birth certificate and guardian KYC.",
+    "official_url": "https://www.nsiindia.gov.in",
+    "source_url": "https://www.nsiindia.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "has_girl_child_under_10",
+        "operator": "bool_true",
+        "expected_value": "true",
+        "criterion_label": "Household must have a girl child aged 10 years or below",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Birth Certificate of the Girl Child", "is_mandatory": true, "notes": null},
+      {"document_name": "Identity & Address Proof of Parent/Legal Guardian (Aadhaar/PAN)", "is_mandatory": true, "notes": null}
+    ]
+  },
+  {
+    "scheme_code": "PMUY",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "category": "Social Security",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Petroleum and Natural Gas",
+    "description": "Provides deposit-free LPG connections to adult women from economically deprived households to promote clean cooking fuel.",
+    "benefits_summary": "Deposit-free LPG connection with financial assistance covering cylinder security deposit, regulator, hose, DGCC card, installation charges, and first refill/stove assistance as notified.",
+    "eligibility_summary": "Adult woman aged 18+ with no existing LPG connection in the household, belonging to SC/ST, PMAY-G, AAY, MBC, SECC, BPL, or eligible deprived categories.",
+    "application_procedure": "Apply online via pmuy.gov.in or at the nearest LPG distributor (Indane/Bharatgas/HP Gas) with KYC and household ration card.",
+    "official_url": "https://pmuy.gov.in",
+    "source_url": "https://pmuy.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "gender",
+        "operator": "eq",
+        "expected_value": "female",
+        "criterion_label": "Applicant must be an adult woman",
+        "is_required": true
+      },
+      {
+        "field_name": "age",
+        "operator": "gte",
+        "expected_value": "18",
+        "criterion_label": "Applicant must be aged 18 years or above",
+        "is_required": true
+      },
+      {
+        "field_name": "is_bpl_or_secc",
+        "operator": "bool_true",
+        "expected_value": "true",
+        "criterion_label": "Household must belong to BPL/SECC/SC/ST/AAY/eligible deprived category",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Aadhaar Card of applicant and adult family members", "is_mandatory": true, "notes": null},
+      {"document_name": "Ration Card / State family composition declaration", "is_mandatory": true, "notes": null},
+      {"document_name": "Bank Account Number and IFSC", "is_mandatory": true, "notes": null}
+    ]
+  },
+  {
+    "scheme_code": "PMAY-U",
+    "name": "Pradhan Mantri Awas Yojana - Urban (PMAY-U)",
+    "category": "Housing",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Housing and Urban Affairs",
+    "description": "Urban housing mission supporting Economically Weaker Section (EWS), Low Income Group (LIG), and Middle Income Group (MIG) families to construct or acquire an all-weather pucca house.",
+    "benefits_summary": "Financial assistance, construction grants, or interest subsidies depending on income slab (EWS up to ₹3L, LIG ₹3L–₹6L, MIG up to ₹9L/₹18L under scheme verticals).",
+    "eligibility_summary": "Urban family (husband, wife, unmarried children) must not own a pucca house anywhere in India and must not have availed prior central housing assistance. EWS/LIG/MIG income limits apply per vertical.",
+    "application_procedure": "Apply via Citizen Assessment / PMAY-U 2.0 on pmaymis.gov.in or through Urban Local Bodies (ULBs).",
+    "official_url": "https://pmaymis.gov.in",
+    "source_url": "https://pmaymis.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "rural_urban",
+        "operator": "eq",
+        "expected_value": "urban",
+        "criterion_label": "Household must reside in an urban area",
+        "is_required": true
+      },
+      {
+        "field_name": "annual_income",
+        "operator": "lte",
+        "expected_value": "900000",
+        "criterion_label": "Annual household income must fall within eligible EWS/LIG/MIG housing slabs (check portal for exact vertical cap)",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Aadhaar Card of family members", "is_mandatory": true, "notes": null},
+      {"document_name": "Income Certificate / Proof", "is_mandatory": true, "notes": null},
+      {"document_name": "Affidavit confirming no pucca house ownership in India", "is_mandatory": true, "notes": null}
+    ]
+  },
+  {
+    "scheme_code": "PM-SYM",
+    "name": "Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM)",
+    "category": "Employment and Skills",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Labour and Employment",
+    "description": "Voluntary and contributory pension scheme providing old-age social security to unorganised sector workers.",
+    "benefits_summary": "Minimum assured pension of ₹3,000 per month from age 60, with 50% family pension to spouse on subscriber demise.",
+    "eligibility_summary": "Unorganised workers aged 18–40 years with monthly income ₹15,000 or less (₹1,80,000/year), not covered under EPFO/ESIC/NPS and not an income tax payer.",
+    "application_procedure": "Register online at maandhan.in or visit your nearest Common Service Centre (CSC) with Aadhaar and savings/Jan-Dhan bank account details.",
+    "official_url": "https://maandhan.in",
+    "source_url": "https://maandhan.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "age",
+        "operator": "gte",
+        "expected_value": "18",
+        "criterion_label": "Entry age must be at least 18 years",
+        "is_required": true
+      },
+      {
+        "field_name": "age",
+        "operator": "lte",
+        "expected_value": "40",
+        "criterion_label": "Entry age must be 40 years or below",
+        "is_required": true
+      },
+      {
+        "field_name": "annual_income",
+        "operator": "lte",
+        "expected_value": "180000",
+        "criterion_label": "Monthly income must be ₹15,000 or less (₹1,80,000/year)",
+        "is_required": true
+      },
+      {
+        "field_name": "occupation",
+        "operator": "in",
+        "expected_value": "unorganised_worker,self_employed,daily_wage,street_vendor,domestic_worker",
+        "criterion_label": "Must be engaged as an unorganised sector worker",
+        "is_required": true
+      },
+      {
+        "field_name": "is_income_tax_payer",
+        "operator": "bool_false",
+        "expected_value": "false",
+        "criterion_label": "Must not be an income tax payer",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Aadhaar Card", "is_mandatory": true, "notes": null},
+      {"document_name": "Savings Bank / Jan-Dhan Account Passbook with IFSC", "is_mandatory": true, "notes": null}
+    ]
+  },
+  {
+    "scheme_code": "SCSS",
+    "name": "Senior Citizens Savings Scheme (SCSS)",
+    "category": "Senior Citizens",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Finance / National Savings Institute",
+    "description": "Government-backed small savings investment scheme offering regular quarterly interest income and capital safety for senior citizens.",
+    "benefits_summary": "8.2% per annum interest payable quarterly; deposit from ₹1,000 up to ₹30,00,000 across all SCSS accounts; 5-year tenure extendable by 3 years; Section 80C tax deduction up to ₹1.5 lakh.",
+    "eligibility_summary": "Resident Indian citizens aged 60 years and above (or 55–59 for retired civilian employees / 50+ for retired defence personnel within 1 month of retirement benefits).",
+    "application_procedure": "Apply at any authorised public/private sector bank or India Post office using Form-1 with age proof and KYC.",
+    "official_url": "https://www.nsiindia.gov.in",
+    "source_url": "https://www.nsiindia.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "age",
+        "operator": "gte",
+        "expected_value": "60",
+        "criterion_label": "Age must be 60 years or above (exceptions apply for early retirees on official portal)",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Age Proof (Aadhaar, PAN, Passport, or Senior Citizen Card)", "is_mandatory": true, "notes": null},
+      {"document_name": "PAN Card & Address Proof", "is_mandatory": true, "notes": null}
+    ]
+  },
+  {
+    "scheme_code": "PM-USP-CSSS",
+    "name": "PM-USP Central Sector Scheme of Scholarship for College & University Students",
+    "category": "Education",
+    "level": "central",
+    "state_name": null,
+    "ministry_or_dept": "Ministry of Education, Department of Higher Education",
+    "description": "Merit-cum-means scholarship supporting meritorious students from low-income families pursuing regular higher education courses.",
+    "benefits_summary": "₹10,000 per annum for the first 3 years of graduation, and ₹20,000 per annum for post-graduation or 4th/5th year of professional/integrated courses.",
+    "eligibility_summary": "Students above the 80th percentile in Class XII Board exams pursuing regular UG/PG/professional courses, with annual family income not exceeding ₹4,50,000 (not receiving any other scholarship).",
+    "application_procedure": "Complete One Time Registration (OTR) and apply online on the National Scholarship Portal (scholarships.gov.in).",
+    "official_url": "https://scholarships.gov.in",
+    "source_url": "https://scholarships.gov.in",
+    "last_verified": "2026-12-18",
+    "criteria": [
+      {
+        "field_name": "is_student",
+        "operator": "bool_true",
+        "expected_value": "true",
+        "criterion_label": "Applicant must be a student enrolled in a regular degree/professional course",
+        "is_required": true
+      },
+      {
+        "field_name": "annual_income",
+        "operator": "lte",
+        "expected_value": "450000",
+        "criterion_label": "Annual family income must not exceed ₹4,50,000",
+        "is_required": true
+      }
+    ],
+    "documents": [
+      {"document_name": "Class XII Marksheet (80th+ percentile verification)", "is_mandatory": true, "notes": null},
+      {"document_name": "Family Income Certificate", "is_mandatory": true, "notes": null},
+      {"document_name": "Aadhaar Card & Aadhaar-seeded Bank Passbook", "is_mandatory": true, "notes": null}
+    ]
+  }
+]

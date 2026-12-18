@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Salary Planner — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content">
+      <div class="alert alert-info">
+        <strong>Planning Disclaimer:</strong> Suggestions are for planning only and are not guaranteed financial outcomes. Default percentages represent a suggested starting point (adjustable) adapted from a 50/30/20-style baseline.
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Monthly Salary Allocation</h2>
+            <p class="card-subtitle">Enter monthly income and adjust percentages so the total equals 100%.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <select id="sal-month" class="form-control" style="width:auto;"></select>
+            <select id="sal-year" class="form-control" style="width:auto;"></select>
+            <button type="button" id="apply-suggested-btn" class="btn btn-secondary btn-sm">Apply Suggested Split</button>
+          </div>
+        </div>
+
+        <form id="salary-plan-form" novalidate>
+          <div class="form-grid" style="margin-bottom:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="monthly_salary">Monthly Salary / Income (INR ₹)</label>
+              <input class="form-control" id="monthly_salary" name="monthly_salary" type="number" min="0" step="0.01" required placeholder="e.g. 75000">
+              <span class="field-error" data-error-for="monthly_salary"></span>
+            </div>
+            <div class="stat-tile" style="padding:0.75rem 1rem;">
+              <div class="stat-label">Committed Bills &amp; EMIs (This Month)</div>
+              <div class="stat-value money" id="sal-obligations" style="font-size:1.15rem;">₹0.00</div>
+              <div class="stat-meta" id="sal-available-meta">Available after obligations: ₹0.00</div>
+            </div>
+            <div class="stat-tile" style="padding:0.75rem 1rem;">
+              <div class="stat-label">Allocation Percentage Status</div>
+              <div class="stat-value money" id="pct-total-display" style="font-size:1.15rem;">100.00%</div>
+              <div class="stat-meta" id="pct-remaining-display">Remaining unallocated: 0.00%</div>
+            </div>
+          </div>
+
+          <div id="buckets-container" class="form-grid"></div>
+          <div class="field-error" data-error-for="allocations" style="margin-bottom:0.75rem;"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="plan_notes">Plan Notes (Optional)</label>
+            <input class="form-control" id="plan_notes" name="notes" maxlength="500" placeholder="Notes for this month's allocation">
+          </div>
+
+          <button type="submit" id="save-plan-btn" class="btn btn-primary">Save Monthly Salary Plan</button>
+        </form>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Allocation Breakdown</h2>
+          </div>
+          <div class="chart-box">
+            <canvas id="salary-donut-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Planned vs Actual Spending</h2>
+              <p class="card-subtitle">Actuals pulled from Family Budget expense categories mapped to buckets</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Bucket</th><th>Planned (₹)</th><th>Actual Spent (₹)</th><th>Variance</th></tr></thead>
+              <tbody id="planned-vs-actual-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Financial Goals</h2>
+            <p class="card-subtitle">Track savings, investment, and emergency fund targets</p>
+          </div>
+        </div>
+        <form id="goal-form" class="form-grid" novalidate style="margin-bottom:1.25rem;">
+          <input type="hidden" name="goal_id" id="goal_id">
+          <div class="form-group">
+            <label class="form-label" for="goal_name">Goal Name</label>
+            <input class="form-control" id="goal_name" name="name" required placeholder="e.g. Emergency Corpus">
+            <span class="field-error" data-error-for="name"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goal_target">Target Amount (₹)</label>
+            <input class="form-control" id="goal_target" name="target_amount" type="number" min="1" step="0.01" required>
+            <span class="field-error" data-error-for="target_amount"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goal_saved">Saved So Far (₹)</label>
+            <input class="form-control" id="goal_saved" name="saved_amount" type="number" min="0" step="0.01" value="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goal_monthly">Monthly Contribution (₹)</label>
+            <input class="form-control" id="goal_monthly" name="monthly_contribution" type="number" min="0" step="0.01" value="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goal_date">Target Date</label>
+            <input class="form-control" id="goal_date" name="target_date" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goal_bucket">Bucket</label>
+            <select class="form-control" id="goal_bucket" name="bucket_key">
+              <option value="investments_goals">Investments &amp; Goals</option>
+              <option value="savings">Savings</option>
+              <option value="emergency_fund">Emergency Fund</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:end; gap:0.5rem; margin-bottom:0.75rem;">
+            <button type="submit" id="save-goal-btn" class="btn btn-accent">Save Goal</button>
+            <button type="button" id="cancel-goal-edit" class="btn btn-secondary hidden">Cancel</button>
+          </div>
+        </form>
+
+        <div id="goals-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Saved Monthly Salary Plans History</h2>
+        </div>
+        <div id="plans-history"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/pages/salary.js"></script>
+</body>
+</html>

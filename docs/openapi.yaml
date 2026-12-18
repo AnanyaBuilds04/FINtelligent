@@ -1,0 +1,349 @@
+openapi: 3.0.3
+info:
+  title: FINtelligent REST API
+  version: 1.0.0
+  description: >
+    Personal & Family Financial Management API (INR). Protected endpoints require an
+    authenticated HttpOnly session cookie and an X-CSRF-Token header on mutations.
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service healthy
+  /auth/csrf:
+    get:
+      summary: Obtain session-bound CSRF token
+      responses:
+        "200":
+          description: CSRF token returned
+  /auth/register:
+    post:
+      summary: Register a new user
+      responses:
+        "201":
+          description: Account created and session started
+        "400":
+          description: Validation error
+        "409":
+          description: Email already exists
+  /auth/login:
+    post:
+      summary: Log in with email and password
+      responses:
+        "200":
+          description: Authenticated
+        "401":
+          description: Invalid credentials
+        "429":
+          description: Rate limited or temporarily locked
+  /auth/logout:
+    post:
+      summary: Log out current user
+      responses:
+        "200":
+          description: Logged out
+  /auth/me:
+    get:
+      summary: Get current authenticated user profile
+      responses:
+        "200":
+          description: User profile
+        "401":
+          description: Unauthorized
+  /auth/profile:
+    put:
+      summary: Update full name and state
+      responses:
+        "200":
+          description: Profile updated
+  /auth/password:
+    put:
+      summary: Change password
+      responses:
+        "200":
+          description: Password updated
+  /auth/account:
+    delete:
+      summary: Delete account and cascade-delete all user data
+      responses:
+        "200":
+          description: Account deleted
+  /dashboard/summary:
+    get:
+      summary: Unified monthly dashboard summary (month, year query params)
+      responses:
+        "200":
+          description: Totals, trends, obligations, budgets, goals
+  /dashboard/trends:
+    get:
+      summary: Multi-month income vs expense trends
+      responses:
+        "200":
+          description: Monthly trend series
+  /salary/recommended:
+    get:
+      summary: Suggested starting point 6-bucket split
+      responses:
+        "200":
+          description: Suggested buckets and category mapping
+  /salary/plans:
+    get:
+      summary: List saved monthly salary plans (paginated)
+      responses:
+        "200":
+          description: Paginated salary plans
+  /salary/plans/{year}/{month}:
+    get:
+      summary: Get salary plan and planned-vs-actual comparison for month/year
+      responses:
+        "200":
+          description: Plan, obligations, comparison, goals
+    put:
+      summary: Save or update monthly salary plan (percentages must equal 100%)
+      responses:
+        "200":
+          description: Plan saved
+        "400":
+          description: Validation or allocation sum error
+  /salary/plans/{plan_id}:
+    delete:
+      summary: Delete a saved salary plan
+      responses:
+        "200":
+          description: Plan deleted
+  /salary/planned-vs-actual:
+    get:
+      summary: Compare planned bucket allocations against actual category expenses
+      responses:
+        "200":
+          description: Comparison breakdown
+  /salary/goals:
+    get:
+      summary: List financial goals
+      responses:
+        "200":
+          description: Goals list
+    post:
+      summary: Create a financial goal
+      responses:
+        "201":
+          description: Goal created
+  /salary/goals/{goal_id}:
+    put:
+      summary: Update a financial goal
+      responses:
+        "200":
+          description: Goal updated
+    delete:
+      summary: Delete a financial goal
+      responses:
+        "200":
+          description: Goal deleted
+  /budget/categories:
+    get:
+      summary: List default and user-defined expense categories
+      responses:
+        "200":
+          description: Categories list
+    post:
+      summary: Create custom expense category
+      responses:
+        "201":
+          description: Category created
+  /budget/categories/{cat_id}:
+    delete:
+      summary: Delete custom category
+      responses:
+        "200":
+          description: Category deleted
+  /budget/income:
+    get:
+      summary: List income records (filterable, sortable, paginated)
+      responses:
+        "200":
+          description: Paginated income records
+    post:
+      summary: Create income record
+      responses:
+        "201":
+          description: Income created
+  /budget/income/{income_id}:
+    put:
+      summary: Update income record
+      responses:
+        "200":
+          description: Income updated
+    delete:
+      summary: Delete income record
+      responses:
+        "200":
+          description: Income deleted
+  /budget/expenses:
+    get:
+      summary: List expense records (filterable, sortable, paginated)
+      responses:
+        "200":
+          description: Paginated expense records
+    post:
+      summary: Create expense record
+      responses:
+        "201":
+          description: Expense created
+  /budget/expenses/{expense_id}:
+    put:
+      summary: Update expense record
+      responses:
+        "200":
+          description: Expense updated
+    delete:
+      summary: Delete expense record
+      responses:
+        "200":
+          description: Expense deleted
+  /budget/allocations:
+    get:
+      summary: Monthly category budgets vs actuals and overspending alerts
+      responses:
+        "200":
+          description: Budget comparison
+    put:
+      summary: Upsert monthly category budgets
+      responses:
+        "200":
+          description: Budgets saved
+  /obligations/overview:
+    get:
+      summary: Bills, EMIs, overdue list, upcoming list, bell notification counts
+      responses:
+        "200":
+          description: Obligations overview
+  /obligations/bills:
+    get:
+      summary: List bills
+      responses:
+        "200":
+          description: Bills list
+    post:
+      summary: Create bill
+      responses:
+        "201":
+          description: Bill created
+  /obligations/bills/{bill_id}:
+    put:
+      summary: Update bill
+      responses:
+        "200":
+          description: Bill updated
+    delete:
+      summary: Delete bill
+      responses:
+        "200":
+          description: Bill deleted
+  /obligations/bills/{bill_id}/pay:
+    post:
+      summary: Mark bill paid, generate next recurring bill, optionally create linked expense
+      responses:
+        "200":
+          description: Payment recorded
+  /obligations/emis:
+    get:
+      summary: List EMIs
+      responses:
+        "200":
+          description: EMIs list
+    post:
+      summary: Create loan EMI
+      responses:
+        "201":
+          description: EMI created
+  /obligations/emis/{emi_id}:
+    put:
+      summary: Update EMI
+      responses:
+        "200":
+          description: EMI updated
+    delete:
+      summary: Delete EMI
+      responses:
+        "200":
+          description: EMI deleted
+  /obligations/emis/{emi_id}/pay:
+    post:
+      summary: Record EMI instalment payment and advance next_due_date
+      responses:
+        "200":
+          description: EMI payment recorded
+  /obligations/calendar:
+    get:
+      summary: Monthly bill & EMI calendar events
+      responses:
+        "200":
+          description: Calendar events
+  /obligations/history:
+    get:
+      summary: Paginated payment history
+      responses:
+        "200":
+          description: Payment history
+  /schemes:
+    get:
+      summary: List/filter verified government welfare schemes
+      responses:
+        "200":
+          description: Schemes list
+  /schemes/{scheme_id}:
+    get:
+      summary: Get detailed scheme info, criteria, documents, and source metadata
+      responses:
+        "200":
+          description: Scheme detail
+  /schemes/assess:
+    post:
+      summary: Evaluate eligibility profile against stored scheme criteria
+      responses:
+        "201":
+          description: Assessment results (Potentially Eligible / Not Eligible / Insufficient Information)
+  /schemes/assessments:
+    get:
+      summary: List past eligibility assessments
+      responses:
+        "200":
+          description: Paginated assessments
+  /schemes/assessments/{assessment_id}:
+    get:
+      summary: View saved assessment results
+      responses:
+        "200":
+          description: Assessment details
+  /fraud/model-info:
+    get:
+      summary: Inspect loaded ML model metadata and limitation notice
+      responses:
+        "200":
+          description: Model info
+  /fraud/analyze:
+    post:
+      summary: Analyse suspicious text using the supplied trained ML model + red-flag rules
+      responses:
+        "200":
+          description: Analysis result
+        "400":
+          description: Invalid or oversized message
+        "503":
+          description: Fraud model unavailable
+  /fraud/history:
+    get:
+      summary: List user's fraud analysis history
+      responses:
+        "200":
+          description: Paginated history
+  /fraud/history/{item_id}:
+    delete:
+      summary: Delete a fraud analysis history entry
+      responses:
+        "200":
+          description: Deleted

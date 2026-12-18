@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Bill &amp; EMI Reminder — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content">
+      <div class="alert alert-info">
+        <strong>In-App Reminders Only:</strong> Overdue statuses are calculated automatically from due dates vs today. Reminders appear here, on your Dashboard, and in the top notification bell (no SMS, email, or push delivery is claimed).
+      </div>
+
+      <section class="grid-stats">
+        <div class="stat-tile">
+          <div class="stat-label">Total Monthly Obligations</div>
+          <div class="stat-value money" id="ob-total-monthly">₹0.00</div>
+          <div class="stat-meta">Feeds Dashboard &amp; Salary Planner</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Overdue Items</div>
+          <div class="stat-value" id="ob-overdue-count" style="color:var(--color-danger);">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Due Within 3 Days</div>
+          <div class="stat-value" id="ob-3d-count" style="color:var(--color-warning);">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Due Within 7 Days</div>
+          <div class="stat-value" id="ob-7d-count">0</div>
+        </div>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="bills">Utility &amp; Recurring Bills</button>
+        <button type="button" class="tab-btn" data-tab="emis">Loan EMIs</button>
+        <button type="button" class="tab-btn" data-tab="calendar">Monthly Calendar</button>
+        <button type="button" class="tab-btn" data-tab="history">Payment History</button>
+      </div>
+
+      <section id="tab-bills" class="tab-panel">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Add / Edit Bill or Recurring Payment</h2></div>
+          <form id="bill-form" class="form-grid" novalidate>
+            <input type="hidden" id="bill_id">
+            <div class="form-group">
+              <label class="form-label" for="bill_title">Title</label>
+              <input class="form-control" id="bill_title" name="title" required placeholder="e.g. BESCOM Electricity">
+              <span class="field-error" data-error-for="title"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bill_type">Type</label>
+              <select class="form-control" id="bill_type" name="bill_type">
+                <option value="electricity">Electricity</option>
+                <option value="water">Water</option>
+                <option value="internet">Internet / Broadband</option>
+                <option value="gas">Gas</option>
+                <option value="rent">Rent</option>
+                <option value="subscription">Subscription</option>
+                <option value="insurance">Insurance Premium</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bill_amount">Amount (₹)</label>
+              <input class="form-control" id="bill_amount" name="amount" type="number" min="0.01" step="0.01" required>
+              <span class="field-error" data-error-for="amount"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bill_due">Due Date</label>
+              <input class="form-control" id="bill_due" name="due_date" type="date" required>
+              <span class="field-error" data-error-for="due_date"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bill_rec">Recurrence</label>
+              <select class="form-control" id="bill_rec" name="recurrence_type">
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="yearly">Yearly</option>
+                <option value="one_time">One-Time</option>
+                <option value="custom">Custom (Days)</option>
+              </select>
+            </div>
+            <div class="form-group hidden" id="custom-days-group">
+              <label class="form-label" for="bill_interval">Interval (Days)</label>
+              <input class="form-control" id="bill_interval" name="recurrence_interval_days" type="number" min="1" max="3650">
+              <span class="field-error" data-error-for="recurrence_interval_days"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bill_notes">Notes</label>
+              <input class="form-control" id="bill_notes" name="notes" maxlength="400">
+            </div>
+            <div style="display:flex; align-items:end; gap:0.5rem; margin-bottom:0.75rem;">
+              <button type="submit" id="save-bill-btn" class="btn btn-primary">Save Bill</button>
+              <button type="button" id="cancel-bill-edit" class="btn btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title" style="color:var(--color-danger);">Overdue Obligations</h2></div>
+            <div id="overdue-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Upcoming (Next 30 Days)</h2></div>
+            <div id="upcoming-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">All Bills</h2></div>
+          <div id="all-bills-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-emis" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Add / Edit Loan EMI</h2></div>
+          <form id="emi-form" class="form-grid" novalidate>
+            <input type="hidden" id="emi_id">
+            <div class="form-group">
+              <label class="form-label" for="emi_lender">Lender Name</label>
+              <input class="form-control" id="emi_lender" name="lender_name" required placeholder="e.g. SBI Home Loan">
+              <span class="field-error" data-error-for="lender_name"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emi_loan_name">Loan Label</label>
+              <input class="form-control" id="emi_loan_name" name="loan_name" placeholder="e.g. Home / Car Loan">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emi_principal">Principal (₹)</label>
+              <input class="form-control" id="emi_principal" name="principal_amount" type="number" min="1" step="0.01" required>
+              <span class="field-error" data-error-for="principal_amount"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emi_rate">Interest Rate (% p.a.)</label>
+              <input class="form-control" id="emi_rate" name="interest_rate" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emi_tenure">Tenure (Months)</label>
+              <input class="form-control" id="emi_tenure" name="tenure_months" type="number" min="1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emi_amount">Monthly EMI (₹)</label>
+              <input class="form-control" id="emi_amount" name="emi_amount" type="number" min="1" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emi_start">Start Date</label>
+              <input class="form-control" id="emi_start" name="start_date" type="date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emi_due_day">Monthly Due Day (1–31)</label>
+              <input class="form-control" id="emi_due_day" name="due_day" type="number" min="1" max="31" value="5" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emi_remaining">Remaining Instalments</label>
+              <input class="form-control" id="emi_remaining" name="remaining_instalments" type="number" min="0" required>
+            </div>
+            <div style="display:flex; align-items:end; gap:0.5rem; margin-bottom:0.75rem;">
+              <button type="submit" id="save-emi-btn" class="btn btn-primary">Save EMI</button>
+              <button type="button" id="cancel-emi-edit" class="btn btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Active &amp; Completed Loan EMIs</h2></div>
+          <div id="emis-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-calendar" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Monthly Payment Calendar</h2>
+            <div style="display:flex; gap:0.5rem;">
+              <select id="cal-month" class="form-control" style="width:auto;"></select>
+              <select id="cal-year" class="form-control" style="width:auto;"></select>
+            </div>
+          </div>
+          <div id="calendar-grid-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-history" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Payment History</h2></div>
+          <div id="payment-history-wrap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/pages/bills.js"></script>
+</body>
+</html>

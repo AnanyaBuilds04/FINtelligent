@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+*.env
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs & Runtime
+logs/
+*.log
+instance/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional: private ML artifacts if you choose not to commit them
+# ml/fraud_model.pkl

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content">
+      <div class="card" style="padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <div>
+          <strong id="dash-period-label" style="color:var(--color-primary);">Loading period...</strong>
+          <span id="dash-fy-badge" class="badge badge-neutral" style="margin-left:0.5rem;"></span>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <label for="dash-month" class="sr-only">Month</label>
+          <select id="dash-month" class="form-control" style="width:auto;"></select>
+          <label for="dash-year" class="sr-only">Year</label>
+          <select id="dash-year" class="form-control" style="width:auto;"></select>
+        </div>
+      </div>
+
+      <div id="overdue-banner" class="alert alert-danger hidden" role="alert"></div>
+      <div id="budget-alerts-banner" class="alert alert-warning hidden" role="alert"></div>
+
+      <section class="grid-stats" aria-label="Monthly Financial Summary">
+        <div class="stat-tile">
+          <div class="stat-label">Monthly Income</div>
+          <div class="stat-value money" id="stat-income">₹0.00</div>
+          <div class="stat-meta">Recorded household income</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Total Expenses</div>
+          <div class="stat-value money" id="stat-expenses">₹0.00</div>
+          <div class="stat-meta" id="stat-budget-meta">No monthly budgets set</div>
+        </div>
+        <div class="stat-tile stat-tile--highlight">
+          <div class="stat-label">Remaining Balance</div>
+          <div class="stat-value money" id="stat-balance">₹0.00</div>
+          <div class="stat-meta">Income minus expenses</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Savings &amp; Obligations</div>
+          <div class="stat-value money" id="stat-savings">₹0.00</div>
+          <div class="stat-meta" id="stat-obligations-meta">Monthly obligations: ₹0.00</div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">6-Month Income &amp; Spending Trends</h2>
+              <p class="card-subtitle">Calculated directly from stored income and expense entries</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="dash-trend-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Upcoming Bills &amp; Pending EMIs</h2>
+              <p class="card-subtitle">In-app reminders based on due dates</p>
+            </div>
+            <a href="/bills-emi" class="btn btn-secondary btn-sm">Manage Bills &amp; EMIs</a>
+          </div>
+          <div id="dash-obligations-list"></div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Budget Utilisation</h2>
+              <p class="card-subtitle">Category budgets vs actual spending</p>
+            </div>
+            <a href="/budget-manager" class="btn btn-secondary btn-sm">Open Budget Manager</a>
+          </div>
+          <div id="dash-budget-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Financial Goals Progress</h2>
+              <p class="card-subtitle">Feeds into Salary Planner savings &amp; investment buckets</p>
+            </div>
+            <a href="/salary-planner" class="btn btn-secondary btn-sm">Manage Goals</a>
+          </div>
+          <div id="dash-goals-list"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Quick Access to All Five Modules</h2>
+        </div>
+        <div class="module-grid">
+          <a href="/salary-planner" class="module-card" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-info">Planner</span>
+            <h3 style="margin:0.5rem 0 0.25rem; font-size:1rem; color:var(--color-primary);">Smart Salary Planner</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--color-text-secondary);">Allocate 100% of salary &amp; track goals.</p>
+          </a>
+          <a href="/budget-manager" class="module-card" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-info">Budget</span>
+            <h3 style="margin:0.5rem 0 0.25rem; font-size:1rem; color:var(--color-primary);">Family Budget Manager</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--color-text-secondary);">Log income, expenses &amp; category limits.</p>
+          </a>
+          <a href="/bills-emi" class="module-card" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-info">Obligations</span>
+            <h3 style="margin:0.5rem 0 0.25rem; font-size:1rem; color:var(--color-primary);">Smart Bill &amp; EMI Reminder</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--color-text-secondary);">Track due dates, EMIs &amp; calendar.</p>
+          </a>
+          <a href="/benefits-finder" class="module-card" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-success">Welfare</span>
+            <h3 style="margin:0.5rem 0 0.25rem; font-size:1rem; color:var(--color-primary);">Government Benefits Finder</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--color-text-secondary);">Discover verified central schemes.</p>
+          </a>
+          <a href="/fraud-guardian" class="module-card" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-warning">ML Safety</span>
+            <h3 style="margin:0.5rem 0 0.25rem; font-size:1rem; color:var(--color-primary);">Financial Fraud Guardian</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--color-text-secondary);">Check suspicious SMS/WhatsApp texts.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/pages/dashboard.js"></script>
+</body>
+</html>

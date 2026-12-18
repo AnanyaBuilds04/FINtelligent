@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Fraud Guardian — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content">
+      <div class="alert alert-warning" id="model-limitation-banner">
+        <strong>Decision Support Notice:</strong> This classifier was trained on an SMS spam dataset and may not capture all Indian financial fraud patterns (such as UPI or KYC scams), so results can miss threats or trigger false alarms. Never treat any output as a guarantee of safety or fraud.
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Analyse a Suspicious SMS, WhatsApp, or Financial Message</h2>
+            <p class="card-subtitle" id="model-meta-subtitle">Checking trained ML model status...</p>
+          </div>
+        </div>
+
+        <form id="fraud-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="fraud_message">Message Text (Max 2,000 characters)</label>
+            <textarea class="form-control" id="fraud_message" name="message" rows="5" maxlength="2000" required placeholder="Paste suspicious SMS or WhatsApp message here..."></textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <span class="field-error" data-error-for="message"></span>
+              <span class="form-hint" id="char-count">0 / 2000 characters</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.86rem; cursor:pointer;">
+              <input type="checkbox" id="store_opt_in" name="store_message_text">
+              <span>Save full message text in my history (unchecked by default — only a SHA-256 hash &amp; result metadata are stored).</span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button type="submit" id="analyze-btn" class="btn btn-primary">Analyse Message</button>
+            <button type="button" id="clear-msg-btn" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="fraud-result-section" class="card hidden" aria-live="polite">
+        <div class="card-header">
+          <h2 class="card-title">Analysis Result</h2>
+          <span class="badge badge-neutral" id="res-timestamp"></span>
+        </div>
+
+        <div class="fraud-split" style="margin-bottom:1.25rem;">
+          <div class="fraud-box">
+            <span class="badge badge-info" style="margin-bottom:0.5rem;">(A) Trained ML Model Output</span>
+            <h3 id="res-model-label" style="margin:0.25rem 0; font-size:1.05rem; color:var(--color-primary);"></h3>
+            <div id="res-model-proba" style="font-size:0.9rem; margin-bottom:0.5rem;"></div>
+            <p id="res-model-summary" style="margin:0; font-size:0.84rem; color:var(--color-text-secondary);"></p>
+          </div>
+
+          <div class="fraud-box">
+            <span class="badge badge-warning" style="margin-bottom:0.5rem;">(B) Additional Rule-Based Red Flags</span>
+            <div style="margin:0.25rem 0 0.5rem;">Combined Risk Level: <span id="res-risk-badge" class="badge"></span></div>
+            <ul id="res-red-flags" style="margin:0; padding-left:1.15rem; font-size:0.88rem;"></ul>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <strong style="font-size:0.88rem; display:block; margin-bottom:0.35rem;">Submitted Text with Matched Red-Flag Patterns Highlighted:</strong>
+          <div id="res-highlighted-text" class="highlighted-message"></div>
+        </div>
+
+        <div class="alert alert-info" style="margin-bottom:0;">
+          <strong>Safety Recommendations:</strong>
+          <ul id="res-advice-list" style="margin:0.35rem 0 0; padding-left:1.2rem;"></ul>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Common Indian Financial Scams Awareness</h2></div>
+          <ul style="padding-left:1.2rem; margin:0; display:grid; gap:0.5rem; font-size:0.88rem; color:var(--color-text-secondary);">
+            <li><strong>UPI Collect-Request Fraud:</strong> Fraudsters send a collect request or claim you must enter your UPI PIN to <em>receive</em> money. You never enter a PIN to receive funds.</li>
+            <li><strong>Fake KYC / Account-Block Threats:</strong> Urgent SMS warning your bank/PAN/FASTag/electricity will be suspended within hours unless you click a shortened link.</li>
+            <li><strong>Remote Screen-Sharing Apps:</strong> Callers posing as bank support asking you to install AnyDesk, TeamViewer, or QuickSupport.</li>
+            <li><strong>Fake Customer Care Numbers:</strong> Fraudulent helplines listed on search engines/social media that request OTPs, card CVV, or small "verification" transfers.</li>
+            <li><strong>Lottery, Cashback &amp; Instant Loan Harassment:</strong> Unsolicited reward links or unverified loan apps demanding upfront fees or contacts access.</li>
+          </ul>
+          <div class="alert alert-danger" style="margin-top:1rem; margin-bottom:0;">
+            <strong>Official Reporting Channels (India):</strong> Report cyber financial fraud immediately at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> or call the national cybercrime helpline <strong>1930</strong>.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Your Analysis History</h2></div>
+          <div id="fraud-history-wrap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/pages/fraud.js"></script>
+</body>
+</html>

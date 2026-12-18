@@ -1,0 +1,37 @@
+databases:
+  - name: fintelligent-db
+    databaseName: fintelligent
+    user: fintelligent_user
+    plan: free
+
+services:
+  - type: web
+    name: fintelligent
+    runtime: python
+    plan: free
+    healthCheckPath: /api/v1/health
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: FLASK_APP=backend/run.py flask init-db && gunicorn --chdir backend run:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      - key: SESSION_COOKIE_SAMESITE
+        value: Lax
+      - key: RATELIMIT_STORAGE_URI
+        value: memory://
+      - key: FRAUD_MODEL_PATH
+        value: ml/fraud_model.pkl
+      - key: FRAUD_GUARDIAN_MODULE
+        value: ml/fraud_guardian.py
+      - key: FRAUD_MODEL_VERSION
+        value: sms-spam-logreg-v1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fintelligent-db
+          property: connectionString

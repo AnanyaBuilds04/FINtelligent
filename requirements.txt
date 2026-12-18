@@ -1,0 +1,27 @@
+# Web Framework & Extensions
+Flask==3.1.0
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.1.0
+Flask-Limiter==3.10.1
+Flask-CORS==5.0.0
+SQLAlchemy==2.0.38
+alembic==1.14.1
+PyMySQL==1.1.1
+psycopg[binary]==3.2.6
+cryptography==44.0.1
+
+# Security & Config
+argon2-cffi==23.1.0
+python-dotenv==1.0.1
+
+# Production WSGI Servers
+waitress==3.0.2
+gunicorn==23.0.0; platform_system != "Windows"
+
+# Existing Fraud Guardian ML Dependencies (pinned from ml/requirements.txt)
+scikit-learn==1.6.1
+joblib==1.6.0
+
+# Testing
+pytest==8.3.4
+pytest-cov==6.0.0

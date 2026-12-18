@@ -1,0 +1,73 @@
+:root {
+  /* Primary Brand Palette */
+  --color-primary: #202c44;         /* Midnight Navy */
+  --color-primary-hover: #2c3b59;   /* Elevated Midnight Navy */
+  --color-primary-deep: #182135;    /* Deep Midnight Navy */
+  --color-primary-soft: #ebeef4;    /* Soft Navy Tint */
+
+  --color-accent: #efe79c;          /* Buttercream */
+  --color-accent-hover: #e5da7a;    /* Buttercream Hover */
+  --color-accent-soft: #faf7dc;     /* Subtle Buttercream Tint */
+  --color-accent-ink: #202c44;      /* High-contrast Navy ink on Buttercream */
+
+  /* Supporting Neutrals */
+  --color-bg: #f8f7ef;              /* Warm Off-White Main Background */
+  --color-surface: #ffffff;         /* Card Background */
+  --color-surface-subtle: #f3f1e6;  /* Warm Table / Panel Subtle Fill */
+  --color-border: #e5e7eb;          /* Card & Divider Border */
+  --color-border-strong: #d1d5db;   /* Input Border */
+
+  /* Subtle Brand Gradients */
+  --gradient-navy: linear-gradient(135deg, #202c44 0%, #182135 100%);
+  --gradient-buttercream-soft: linear-gradient(135deg, #ffffff 0%, #faf7dc 100%);
+
+  /* Typography */
+  --color-text: #202c44;            /* Primary Text */
+  --color-text-secondary: #64748b;  /* Secondary Text */
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+
+  /* Semantic Status (Preserved for Fraud Guardian & Alerts — WCAG AA) */
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fee2e2;
+  --color-info: #202c44;
+  --color-info-bg: #faf7dc;
+
+  /* Fonts */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radius & Elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  --shadow-xs: 0 1px 2px rgba(32, 44, 68, 0.05), 0 1px 3px rgba(32, 44, 68, 0.03);
+  --shadow-sm: 0 2px 8px rgba(32, 44, 68, 0.06), 0 1px 2px rgba(32, 44, 68, 0.04);
+  --shadow-md: 0 10px 26px rgba(32, 44, 68, 0.1), 0 2px 6px rgba(32, 44, 68, 0.04);
+
+  /* Layout & Z-index */
+  --sidebar-width: 256px;
+  --topbar-height: 64px;
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-sidebar: 40;
+  --z-dropdown: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+}

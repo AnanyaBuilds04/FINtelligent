@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+      <a href="/" class="brand-mark" style="text-decoration:none;">₹</a>
+      <div>
+        <h1 style="margin:0; font-size:1.25rem; color:var(--color-primary);">Welcome Back</h1>
+        <p style="margin:0; font-size:0.84rem; color:var(--color-text-muted);">Sign in to your FINtelligent workspace</p>
+      </div>
+    </div>
+
+    <div id="session-notice" class="alert alert-warning hidden" role="status">
+      Your session expired or you were signed out. Please log in to continue.
+    </div>
+    <div id="form-banner" class="alert alert-danger hidden" role="alert"></div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input class="form-control" id="email" name="email" type="email" required autocomplete="email">
+        <span class="field-error" data-error-for="email"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password">
+        <span class="field-error" data-error-for="password"></span>
+      </div>
+
+      <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Sign In</button>
+    </form>
+
+    <p style="margin:1.25rem 0 0; text-align:center; font-size:0.88rem; color:var(--color-text-secondary);">
+      New to FINtelligent? <a href="/register">Create an account</a>
+    </p>
+  </main>
+  <script type="module" src="/js/pages/login.js"></script>
+</body>
+</html>

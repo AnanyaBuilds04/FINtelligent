@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Benefits Finder — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content">
+      <div class="alert alert-warning">
+        <strong>Official Guidance Notice:</strong> This is not an official eligibility decision. Final approval rests with the concerned government department. Always verify current rules on the linked official <code>.gov.in</code> / <code>.nic.in</code> portal.
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Household Eligibility Profile</h2>
+            <p class="card-subtitle">Fill in details relevant to you. Leave unknown fields blank to see which schemes require additional information.</p>
+          </div>
+        </div>
+        <form id="eligibility-form" class="form-grid" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="el_state">State / UT (Optional)</label>
+            <select class="form-control" id="el_state" name="state"><option value="">Any / Not specified</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_age">Applicant Age (Years)</label>
+            <input class="form-control" id="el_age" name="age" type="number" min="0" max="120" placeholder="e.g. 32">
+            <span class="field-error" data-error-for="age"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_gender">Gender</label>
+            <select class="form-control" id="el_gender" name="gender">
+              <option value="">Prefer not to specify</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_income">Annual Household Income (₹)</label>
+            <input class="form-control" id="el_income" name="annual_income" type="number" min="0" step="100" placeholder="e.g. 240000">
+            <span class="field-error" data-error-for="annual_income"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_cat">Social Category (Optional)</label>
+            <select class="form-control" id="el_cat" name="social_category">
+              <option value="">Not specified</option>
+              <option value="general">General</option>
+              <option value="obc">OBC</option>
+              <option value="sc">SC</option>
+              <option value="st">ST</option>
+              <option value="ews">EWS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_occ">Occupation</label>
+            <select class="form-control" id="el_occ" name="occupation">
+              <option value="">Not specified</option>
+              <option value="salaried">Salaried</option>
+              <option value="self_employed">Self-Employed / Micro Business</option>
+              <option value="farmer">Farmer / Agriculture</option>
+              <option value="unorganised_worker">Unorganised Sector Worker</option>
+              <option value="student">Student</option>
+              <option value="homemaker">Homemaker</option>
+              <option value="retired">Retired</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_area">Residence Area</label>
+            <select class="form-control" id="el_area" name="rural_urban">
+              <option value="">Not specified</option>
+              <option value="urban">Urban</option>
+              <option value="rural">Rural</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_dep">Number of Dependants (Optional)</label>
+            <input class="form-control" id="el_dep" name="dependants_count" type="number" min="0" max="30">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_tax">Income Tax Payer?</label>
+            <select class="form-control" id="el_tax" name="is_income_tax_payer">
+              <option value="">Not specified</option>
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_bpl">BPL / SECC Eligible Household?</label>
+            <select class="form-control" id="el_bpl" name="is_bpl_or_secc">
+              <option value="">Not specified</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_land">Owns Agricultural Land?</label>
+            <select class="form-control" id="el_land" name="owns_agricultural_land">
+              <option value="">Not specified</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_student">Enrolled College/University Student?</label>
+            <select class="form-control" id="el_student" name="is_student">
+              <option value="">Not specified</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_girl">Girl Child (&le; 10 yrs) in Household?</label>
+            <select class="form-control" id="el_girl" name="has_girl_child_under_10">
+              <option value="">Not specified</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="el_dis">Disability Status (Optional)</label>
+            <select class="form-control" id="el_dis" name="has_disability">
+              <option value="">Not specified</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:end; gap:0.5rem; margin-bottom:0.75rem;">
+            <button type="submit" id="assess-btn" class="btn btn-primary">Check Eligibility</button>
+            <button type="button" id="reset-profile-btn" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="assessment-summary-bar" class="hidden" style="margin-bottom:1.25rem;"></section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Verified Government Welfare Schemes</h2>
+            <p class="card-subtitle">Filter by category, level, or keyword</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <input id="scheme-search" class="form-control" style="width:190px;" placeholder="Search schemes...">
+            <select id="scheme-cat" class="form-control" style="width:auto;"><option value="">All Categories</option></select>
+            <select id="scheme-level" class="form-control" style="width:auto;">
+              <option value="">Central &amp; State</option>
+              <option value="central">Central</option>
+              <option value="state">State</option>
+            </select>
+          </div>
+        </div>
+        <div id="schemes-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header"><h2 class="card-title">Past Eligibility Assessments</h2></div>
+        <div id="assessment-history-wrap"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/pages/benefits.js"></script>
+</body>
+</html>

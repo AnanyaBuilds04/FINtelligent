@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content">
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Personal Profile</h2>
+              <p class="card-subtitle">Manage your display name and default state for scheme filtering.</p>
+            </div>
+          </div>
+          <form id="profile-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="prof-name">Full Name</label>
+              <input class="form-control" id="prof-name" name="full_name" required>
+              <span class="field-error" data-error-for="full_name"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-email">Email Address</label>
+              <input class="form-control" id="prof-email" disabled>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-state">State / UT</label>
+              <select class="form-control" id="prof-state" name="state">
+                <option value="">Not specified</option>
+              </select>
+            </div>
+            <button type="submit" id="save-profile-btn" class="btn btn-primary">Save Profile</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Change Password</h2>
+              <p class="card-subtitle">Passwords are hashed using Argon2id.</p>
+            </div>
+          </div>
+          <form id="password-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="cur-pw">Current Password</label>
+              <input class="form-control" id="cur-pw" name="current_password" type="password" required>
+              <span class="field-error" data-error-for="current_password"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-pw">New Password</label>
+              <input class="form-control" id="new-pw" name="new_password" type="password" required>
+              <span class="field-error" data-error-for="new_password"></span>
+            </div>
+            <button type="submit" id="save-pw-btn" class="btn btn-accent">Update Password</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="card" style="border-color:#fecaca;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" style="color:var(--color-danger);">Danger Zone — Delete Account</h2>
+            <p class="card-subtitle">Permanently deletes your account and cascades removal of all income, expense, budget, bill, EMI, and history records.</p>
+          </div>
+        </div>
+        <form id="delete-account-form" class="form-grid" style="align-items:end;">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="del-pw">Confirm Password</label>
+            <input class="form-control" id="del-pw" name="password" type="password" required>
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+          <div>
+            <button type="submit" id="del-acct-btn" class="btn btn-danger">Delete My Account</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/pages/profile.js"></script>
+</body>
+</html>

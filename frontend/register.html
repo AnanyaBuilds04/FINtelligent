@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+      <a href="/" class="brand-mark" style="text-decoration:none;">₹</a>
+      <div>
+        <h1 style="margin:0; font-size:1.25rem; color:var(--color-primary);">Create FINtelligent Account</h1>
+        <p style="margin:0; font-size:0.84rem; color:var(--color-text-muted);">Private household finance in INR</p>
+      </div>
+    </div>
+
+    <div id="form-banner" class="alert alert-danger hidden" role="alert"></div>
+
+    <form id="register-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="full_name">Full Name</label>
+        <input class="form-control" id="full_name" name="full_name" type="text" required minlength="2" maxlength="120" autocomplete="name">
+        <span class="field-error" data-error-for="full_name"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input class="form-control" id="email" name="email" type="email" required autocomplete="email">
+        <span class="field-error" data-error-for="email"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="state">State / UT (Optional, for scheme defaults)</label>
+        <select class="form-control" id="state" name="state">
+          <option value="">Select State / UT</option>
+        </select>
+        <span class="field-error" data-error-for="state"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" required autocomplete="new-password">
+        <span class="form-hint">Minimum 8 chars with uppercase, lowercase, digit, and special character.</span>
+        <span class="field-error" data-error-for="password"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirm_password">Confirm Password</label>
+        <input class="form-control" id="confirm_password" name="confirm_password" type="password" required autocomplete="new-password">
+        <span class="field-error" data-error-for="confirm_password"></span>
+      </div>
+
+      <button type="submit" id="register-btn" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Create Account</button>
+    </form>
+
+    <p style="margin:1.25rem 0 0; text-align:center; font-size:0.88rem; color:var(--color-text-secondary);">
+      Already have an account? <a href="/login">Log in</a>
+    </p>
+  </main>
+  <script type="module" src="/js/pages/register.js"></script>
+</body>
+</html>

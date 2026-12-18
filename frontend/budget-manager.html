@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Budget Manager — FINtelligent</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content">
+      <div class="card" style="padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <div>
+          <strong id="bud-period-label" style="color:var(--color-primary);">Monthly Family Overview</strong>
+          <span id="bud-fy-badge" class="badge badge-neutral" style="margin-left:0.5rem;"></span>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <select id="bud-month" class="form-control" style="width:auto;"></select>
+          <select id="bud-year" class="form-control" style="width:auto;"></select>
+        </div>
+      </div>
+
+      <section class="grid-stats">
+        <div class="stat-tile">
+          <div class="stat-label">Total Income</div>
+          <div class="stat-value money" id="bud-income">₹0.00</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Total Expenditure</div>
+          <div class="stat-value money" id="bud-expenses">₹0.00</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Remaining Balance</div>
+          <div class="stat-value money" id="bud-balance">₹0.00</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Monthly Budget</div>
+          <div class="stat-value money" id="bud-total-budget">₹0.00</div>
+          <div class="stat-meta" id="bud-util-meta">0% used</div>
+        </div>
+      </section>
+
+      <div id="bud-alerts" class="hidden"></div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="overview">Budgets &amp; Charts</button>
+        <button type="button" class="tab-btn" data-tab="expenses">Expense Records</button>
+        <button type="button" class="tab-btn" data-tab="income">Income Records</button>
+        <button type="button" class="tab-btn" data-tab="categories">Categories</button>
+      </div>
+
+      <section id="tab-overview" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Budget vs Actual by Category</h2></div>
+            <div class="chart-box"><canvas id="bud-bar-chart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Category Spending Share</h2></div>
+            <div class="chart-box"><canvas id="bud-share-chart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Set Monthly Category Budgets</h2>
+              <p class="card-subtitle">Warning triggers at 80% utilisation and Alert at 100%+.</p>
+            </div>
+            <button type="button" id="save-budgets-btn" class="btn btn-primary">Save Category Budgets</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Category</th><th>Budget Limit (₹)</th><th>Actual Spent (₹)</th><th>Remaining (₹)</th><th>Status</th></tr></thead>
+              <tbody id="budgets-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-expenses" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="exp-form-title">Add Expense Entry</h2>
+          </div>
+          <form id="expense-form" class="form-grid" novalidate>
+            <input type="hidden" name="expense_id" id="expense_id">
+            <div class="form-group">
+              <label class="form-label" for="exp_cat">Category</label>
+              <select class="form-control" id="exp_cat" name="category_id" required></select>
+              <span class="field-error" data-error-for="category_id"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exp_amt">Amount (₹)</label>
+              <input class="form-control" id="exp_amt" name="amount" type="number" min="0.01" step="0.01" required>
+              <span class="field-error" data-error-for="amount"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exp_date">Date</label>
+              <input class="form-control" id="exp_date" name="expense_date" type="date" required>
+              <span class="field-error" data-error-for="expense_date"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exp_mode">Payment Mode</label>
+              <select class="form-control" id="exp_mode" name="payment_mode">
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="NetBanking">NetBanking</option>
+                <option value="Auto-Debit">Auto-Debit</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exp_desc">Description</label>
+              <input class="form-control" id="exp_desc" name="description" maxlength="300" placeholder="e.g. Monthly groceries">
+            </div>
+            <div style="display:flex; align-items:end; gap:0.5rem; margin-bottom:0.75rem;">
+              <button type="submit" id="save-exp-btn" class="btn btn-primary">Save Expense</button>
+              <button type="button" id="cancel-exp-edit" class="btn btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Expense History</h2>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <input id="exp-search" class="form-control" style="width:180px;" placeholder="Search description...">
+              <select id="exp-filter-cat" class="form-control" style="width:auto;"><option value="">All Categories</option></select>
+              <input id="exp-start" class="form-control" type="date" style="width:auto;" aria-label="Start date">
+              <input id="exp-end" class="form-control" type="date" style="width:auto;" aria-label="End date">
+              <select id="exp-sort" class="form-control" style="width:auto;">
+                <option value="date_desc">Newest First</option>
+                <option value="date_asc">Oldest First</option>
+                <option value="amount_desc">Amount High-Low</option>
+                <option value="amount_asc">Amount Low-High</option>
+              </select>
+            </div>
+          </div>
+          <div id="expenses-table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-income" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Add Income Entry</h2></div>
+          <form id="income-form" class="form-grid" novalidate>
+            <input type="hidden" name="income_id" id="income_id">
+            <div class="form-group">
+              <label class="form-label" for="inc_source">Income Source</label>
+              <input class="form-control" id="inc_source" name="source" required placeholder="e.g. Monthly Salary">
+              <span class="field-error" data-error-for="source"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inc_amt">Amount (₹)</label>
+              <input class="form-control" id="inc_amt" name="amount" type="number" min="0.01" step="0.01" required>
+              <span class="field-error" data-error-for="amount"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inc_date">Date</label>
+              <input class="form-control" id="inc_date" name="income_date" type="date" required>
+              <span class="field-error" data-error-for="income_date"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inc_notes">Notes</label>
+              <input class="form-control" id="inc_notes" name="notes" maxlength="500">
+            </div>
+            <div style="display:flex; align-items:end; gap:0.5rem; margin-bottom:0.75rem;">
+              <button type="submit" id="save-inc-btn" class="btn btn-accent">Save Income</button>
+              <button type="button" id="cancel-inc-edit" class="btn btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Income History</h2>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <input id="inc-search" class="form-control" style="width:190px;" placeholder="Search source/notes...">
+              <select id="inc-sort" class="form-control" style="width:auto;">
+                <option value="date_desc">Newest First</option>
+                <option value="date_asc">Oldest First</option>
+                <option value="amount_desc">Amount High-Low</option>
+              </select>
+            </div>
+          </div>
+          <div id="income-table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-categories" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Add Custom Category</h2></div>
+          <form id="category-form" class="form-grid" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="cat_name">Category Name</label>
+              <input class="form-control" id="cat_name" name="name" required placeholder="e.g. Childcare">
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cat_bucket">Maps to Salary Planner Bucket</label>
+              <select class="form-control" id="cat_bucket" name="planner_bucket">
+                <option value="essential_expenses">Essential Expenses</option>
+                <option value="household_expenses">Household Expenses</option>
+                <option value="personal_expenses">Personal Expenses</option>
+                <option value="savings">Savings</option>
+                <option value="investments_goals">Investments &amp; Goals</option>
+                <option value="emergency_fund">Emergency Fund</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:end; margin-bottom:0.75rem;">
+              <button type="submit" id="save-cat-btn" class="btn btn-primary">Add Category</button>
+            </div>
+          </form>
+          <div id="categories-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/pages/budget.js"></script>
+</body>
+</html>
