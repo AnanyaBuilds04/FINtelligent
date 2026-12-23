@@ -1,8 +1,15 @@
 
+
 import re
 import joblib
+from pathlib import Path
 
-model = joblib.load("fraud_model.pkl")
+BASE_DIR = Path(__file__).resolve().parent
+
+MODEL_PATH = BASE_DIR / "fraud_model.pkl"
+
+model = joblib.load(MODEL_PATH)
+
 
 RED_FLAGS = {
     "Asks for OTP, PIN or CVV": r"\b(otp|pin|cvv|password)\b",
