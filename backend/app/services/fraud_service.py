@@ -23,6 +23,8 @@ _cached_module: Any = None
 _cached_key: tuple[str, str] | None = None
 _cached_error: str | None = None
 
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 LIMITATION_NOTE = (
@@ -50,15 +52,23 @@ def _pushd(directory: Path):
         os.chdir(prev)
 
 
+def _resolve_artefact_path(path_str: str) -> Path:
+    p = Path(path_str)
+    if p.is_absolute() or p.is_file():
+        return p
+    candidate = PROJECT_ROOT / p
+    return candidate if candidate.is_file() else p
+
+
 def _load_guardian_module(model_path: str, module_path: str):
     global _cached_module, _cached_key, _cached_error
-    key = (str(Path(model_path).resolve()), str(Path(module_path).resolve()))
+    m_path = _resolve_artefact_path(model_path)
+    g_path = _resolve_artefact_path(module_path)
+    key = (str(m_path.resolve()), str(g_path.resolve()))
     with _lock:
         if _cached_module is not None and _cached_key == key:
             return _cached_module
 
-        m_path = Path(model_path)
-        g_path = Path(module_path)
         if not m_path.is_file() or not g_path.is_file():
             _cached_error = "Trained fraud model artefacts were not found at the configured path."
             raise FraudModelUnavailableError(_cached_error)

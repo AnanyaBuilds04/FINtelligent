@@ -90,3 +90,17 @@ def test_fraud_validation_privacy_and_model_unavailable(app):
         assert unavail.get_json()["error"]["code"] == "FRAUD_MODEL_UNAVAILABLE"
     finally:
         app.config["FRAUD_MODEL_PATH"] = orig_path
+
+
+def test_relative_model_paths_work_from_backend_cwd():
+    from app.services.fraud_service import get_model_info
+
+    backend_dir = Path(__file__).resolve().parents[1]
+    prev = Path.cwd()
+    os.chdir(backend_dir)
+    try:
+        info = get_model_info("ml/fraud_model.pkl", "ml/fraud_guardian.py", "sms-spam-logreg-v1")
+        assert info["available"] is True
+        assert info["classes"] == [0, 1]
+    finally:
+        os.chdir(prev)

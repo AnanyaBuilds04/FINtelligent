@@ -37,6 +37,13 @@ def _normalize_database_url(url: str) -> str:
     return url
 
 
+def _resolve_project_path(raw: str | None, default: Path) -> str:
+    if not raw or not raw.strip():
+        return str(default)
+    p = Path(raw.strip())
+    return str(p if p.is_absolute() else (BASE_DIR / p).resolve())
+
+
 class BaseConfig:
     SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
     SQLALCHEMY_DATABASE_URI = _normalize_database_url(
@@ -62,11 +69,11 @@ class BaseConfig:
     RATELIMIT_STORAGE_URI = os.environ.get("RATELIMIT_STORAGE_URI", "memory://")
     RATELIMIT_HEADERS_ENABLED = True
 
-    FRAUD_MODEL_PATH = os.environ.get(
-        "FRAUD_MODEL_PATH", str(BASE_DIR / "ml" / "fraud_model.pkl")
+    FRAUD_MODEL_PATH = _resolve_project_path(
+        os.environ.get("FRAUD_MODEL_PATH"), BASE_DIR / "ml" / "fraud_model.pkl"
     )
-    FRAUD_GUARDIAN_MODULE = os.environ.get(
-        "FRAUD_GUARDIAN_MODULE", str(BASE_DIR / "ml" / "fraud_guardian.py")
+    FRAUD_GUARDIAN_MODULE = _resolve_project_path(
+        os.environ.get("FRAUD_GUARDIAN_MODULE"), BASE_DIR / "ml" / "fraud_guardian.py"
     )
     FRAUD_MODEL_VERSION = os.environ.get("FRAUD_MODEL_VERSION", "sms-spam-logreg-v1")
     MAX_CONTENT_LENGTH = 1 * 1024 * 1024  # 1 MB request cap
